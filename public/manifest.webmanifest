@@ -1,0 +1,1 @@
+{"name":"Win11 Emulator","short_name":"Win11","description":"A touch-friendly Windows 11-inspired desktop simulator.","start_url":"/","display":"standalone","background_color":"#071c4a","theme_color":"#0b5cad","orientation":"any","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
