@@ -28,7 +28,21 @@ jobs:
           java-version: 21
 
       - name: Install Android SDK Platform 36
-        run: sdkmanager --sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}" --install "platforms;android-36" "build-tools;36.0.0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager_path="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager_path" ]]; then
+            sdkmanager_path="$(command -v sdkmanager || true)"
+          fi
+          if [[ -z "$sdkmanager_path" || ! -x "$sdkmanager_path" ]]; then
+            echo "Android sdkmanager was not found under $sdk_root" >&2
+            exit 1
+          fi
+          echo "$(dirname "$sdkmanager_path")" >> "$GITHUB_PATH"
+          yes | "$sdkmanager_path" --sdk_root="$sdk_root" --licenses || true
+          "$sdkmanager_path" --sdk_root="$sdk_root" --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install dependencies
         run: npm ci
