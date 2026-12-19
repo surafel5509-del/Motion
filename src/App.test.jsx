@@ -23,6 +23,17 @@ async function launchFromStart(appName) {
 }
 
 describe('interactive desktop shell', () => {
+  it('shows the premium Start welcome card and opens Personalization from its shortcut', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Start menu' }));
+    const startMenu = document.querySelector('.start-menu');
+    expect(within(startMenu).getByText('YOUR WORKSPACE')).toBeTruthy();
+    expect(within(startMenu).getByText(/Good (morning|afternoon|evening), Alex/)).toBeTruthy();
+    await user.click(within(startMenu).getByRole('button', { name: /Personalize your desktop/ }));
+    expect(document.querySelector('.settings-content h2')?.textContent).toBe('Personalization');
+  });
+
   it('opens and minimizes/restores an app window from Start and the taskbar', async () => {
     const user = await launchFromStart('File Explorer');
     expect(document.querySelector('.win .win-title > span:last-child')?.textContent).toBe('File Explorer');
@@ -117,6 +128,90 @@ describe('interactive desktop shell', () => {
     const terminal = [...allApps.querySelectorAll('button')].find((button) => button.textContent.includes('Terminal'));
     await user.click(terminal);
     expect(document.querySelector('.win .win-title > span:last-child')?.textContent).toBe('Terminal');
+  });
+
+  it('keeps Android-only hardware actions disabled in the web preview', async () => {
+    await launchFromStart('Device Center');
+    const center = document.querySelector('.device-center-app');
+    expect(center.textContent).toContain('Web preview');
+    const cameraCard = [...center.querySelectorAll('.dc-card')].find((card) => card.querySelector('h3')?.textContent === 'Camera');
+    const locationCard = [...center.querySelectorAll('.dc-card')].find((card) => card.querySelector('h3')?.textContent.includes('Location'));
+    expect(cameraCard.querySelector('.dc-action').disabled).toBe(true);
+    expect(locationCard.querySelector('.dc-action').disabled).toBe(true);
+    expect(center.querySelector('.dc-primary').disabled).toBe(true);
+    expect(center.textContent).toContain('Install the Android app');
+  });
+
+  it('shows real Android permission status as unavailable in the web preview', async () => {
+    const user = await launchFromStart('Settings');
+    const privacy = [...document.querySelectorAll('.settings-nav-item')].find((button) => button.textContent.includes('Privacy & security'));
+    await user.click(privacy);
+    await waitFor(() => expect(document.querySelector('.settings-content').textContent).toContain('Unavailable in preview'));
+    expect(document.querySelector('.permission-setting .btn')).toBeNull();
+    expect(document.querySelector('.settings-content').textContent).toContain('Install the Android app');
+  });
+
+  it('edits and saves a local Office document and evaluates the sample workbook', async () => {
+    const user = await launchFromStart('Office Workspace');
+    const editor = screen.getByRole('textbox', { name: 'Document editor' });
+    await user.type(editor, ' A quick local note.');
+    expect(document.querySelector('.office-statusbar').textContent).toContain('words');
+    await user.click(screen.getByRole('button', { name: 'Sheets' }));
+    expect(screen.getByRole('button', { name: 'D2: 1360' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Document' }));
+    await user.click(screen.getByRole('button', { name: /Save to Documents/ }));
+    const filename = document.querySelector('.dialog-input');
+    await user.clear(filename);
+    await user.type(filename, 'Brief.html');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => {
+      const saved = JSON.parse(localStorage.getItem(FS_KEY)).find((item) => item.name === 'Brief.html');
+      expect(saved?.content).toContain('A quick local note.');
+    });
+  });
+
+  it('switches into a first-click-safe offline Minesweeper board', async () => {
+    const user = await launchFromStart('Offline Arcade');
+    await user.click(screen.getByRole('button', { name: /Minesweeper/ }));
+    const hiddenCell = document.querySelector('.mine-grid .mine-cell');
+    await user.click(hiddenCell);
+    expect(hiddenCell.classList.contains('revealed')).toBe(true);
+    expect(hiddenCell.classList.contains('mine-hit')).toBe(false);
+    expect(document.querySelector('.mine-board-caption').textContent).toContain('FIELD ACTIVE');
+    await user.click(screen.getByRole('button', { name: /2048/ }));
+    expect(document.querySelector('.game2048-board')).toBeTruthy();
+    expect(document.querySelectorAll('.game2048-tile')).toHaveLength(16);
+  });
+
+  it('deals Solitaire cards and starts Snake from the offline arcade', async () => {
+    const user = await launchFromStart('Offline Arcade');
+    const stock = screen.getByRole('button', { name: /Draw from stock/ });
+    await user.click(stock);
+    expect(document.querySelectorAll('.solitaire-waste-area .solitaire-card')).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: /Snake/ }));
+    await user.click(screen.getByRole('button', { name: 'Start game' }));
+    expect(document.querySelector('.snake-overlay')).toBeNull();
+    fireEvent.keyDown(window, { key: 'ArrowUp' });
+    expect(document.querySelector('.snake-board')).toBeTruthy();
+  });
+
+  it('adds browser-supported local media to a session-only playlist', async () => {
+    const oldCreate = URL.createObjectURL;
+    const oldRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:local-audio');
+    URL.revokeObjectURL = vi.fn();
+    try {
+      const user = await launchFromStart('Media Player');
+      const file = new File(['local audio data'], 'voice memo.mp3', { type: 'audio/mpeg' });
+      fireEvent.change(document.querySelector('.media-file-input'), { target: { files: [file] } });
+      expect(await screen.findByRole('heading', { name: 'voice memo' })).toBeTruthy();
+      expect(document.querySelector('.media-queue').textContent).toContain('voice memo');
+      await user.click(screen.getByTitle('Close'));
+      expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:local-audio');
+    } finally {
+      if (oldCreate) URL.createObjectURL = oldCreate; else delete URL.createObjectURL;
+      if (oldRevoke) URL.revokeObjectURL = oldRevoke; else delete URL.revokeObjectURL;
+    }
   });
 
   it('supports the simulated terminal file commands', async () => {

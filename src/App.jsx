@@ -139,6 +139,9 @@ function AppFlyout({ type, files, settings, openApp, openFile, openSettings, clo
   const matchingApps = normalized ? APPS.filter((app) => `${app.name} ${app.description}`.toLowerCase().includes(normalized)) : APPS;
   const matchingFiles = normalized ? files.filter((f) => !f.deleted && f.type !== 'folder' && f.name.toLowerCase().includes(normalized)).slice(0, 6) : [];
   const recentFiles = files.filter((f) => f.type !== 'folder' && !f.deleted && !f.system).sort((a, b) => new Date(b.modifiedAt) - new Date(a.modifiedAt)).slice(0, 4);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const firstName = (settings.userName || 'Alex Morgan').trim().split(/\s+/)[0] || 'friend';
   const runApp = (id) => { openApp(id); close(); };
   const runFile = (item) => { openFile(item); close(); };
   const body = (
@@ -149,6 +152,11 @@ function AppFlyout({ type, files, settings, openApp, openFile, openSettings, clo
         {query && <button className="tiny-icon-btn" onClick={() => setQuery('')} aria-label="Clear search"><Icon name="close" size={15} /></button>}
       </div>
       <div className="start-scroll">
+        {type === 'start' && !query && !allApps && <section className="start-welcome">
+          <div className="start-welcome-top"><span className="start-welcome-brand"><span className="start-welcome-mark"><i /><i /><i /><i /></span>WIN11 · PERSONAL DESKTOP</span><span className="start-welcome-status"><i />OFFLINE READY</span></div>
+          <div className="start-welcome-main"><div><span className="start-welcome-eyebrow">YOUR WORKSPACE</span><h2>{greeting}, {firstName}</h2><p>Ideas, files and favorites—ready on this device.</p></div><div className="start-welcome-art" aria-hidden="true"><i /><i /><Icon name="sparkles" size={22} /></div></div>
+          <button className="start-welcome-link" onClick={() => openSettings('personalization')}><span><Icon name="settings" size={14} />Personalize your desktop</span><Icon name="chevron" size={13} /></button>
+        </section>}
         {query ? (
           <>
             <div className="start-section-title"><span>Best match</span><span className="section-caption">{matchingApps.length + matchingFiles.length} results</span></div>
@@ -325,8 +333,9 @@ export function App() {
     const vw = window.innerWidth;
     const vh = window.innerHeight - TASKBAR_H;
     const mobile = vw < 680;
-    const width = mobile ? Math.max(280, vw - 16) : Math.min(appId === 'explorer' ? 900 : 840, vw - 50);
-    const height = mobile ? Math.max(260, vh - 16) : Math.min(appId === 'explorer' ? 620 : 580, vh - 48);
+    const wideApp = ['office', 'arcade', 'media'].includes(appId);
+    const width = mobile ? Math.max(280, vw - 16) : Math.min(wideApp ? 1080 : appId === 'explorer' ? 900 : 840, vw - 50);
+    const height = mobile ? Math.max(260, vh - 16) : Math.min(wideApp ? 700 : appId === 'explorer' ? 620 : 580, vh - 48);
     const n = windows.length;
     const x = mobile ? 8 : Math.max(14, Math.min((vw - width) / 2 + ((n % 5) - 2) * 28, vw - width - 10));
     const y = mobile ? 8 : Math.max(14, Math.min((vh - height) / 2 + ((n % 5) - 2) * 24, vh - height - 10));
@@ -379,6 +388,9 @@ export function App() {
     if (!item) return;
     if (item.type === 'folder') openApp('explorer', { path: item.id });
     else if (isImage(item)) openApp('photos', { fileId: item.id });
+    else if (/\.html?$/i.test(item.name)) openApp('office', { section: 'docs', fileId: item.id });
+    else if (/\.csv$/i.test(item.name)) openApp('office', { section: 'sheets', fileId: item.id });
+    else if (/\.slides\.json$/i.test(item.name)) openApp('office', { section: 'slides', fileId: item.id });
     else if (isText(item)) openApp('notepad', { fileId: item.id });
     else addToast('This file type cannot run in the simulator. Windows executable (.exe) files are not supported.');
   }, [openApp]);

@@ -71,6 +71,27 @@ const paths = {
   filePlus: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6m-3 3h6"/></>,
   folderPlus: <><path d="M12 10v6m-3-3h6"/><path d="M20 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4l2 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z"/></>,
   sunCloud: <><circle cx="17" cy="6" r="3"/><path d="M2 16a5 5 0 0 1 9.5-2 4 4 0 1 1 6 5H7a5 5 0 0 1-5-3z"/></>,
+  windows: <><path d="M3 5.2 10.4 4v7H3V5.2Zm8.7-1.4L21 2v9h-9.3V3.8ZM3 12.3h7.4V20L3 18.8v-6.5Zm8.7 0H21v9l-9.3-1.8v-7.2Z" fill="currentColor" stroke="none"/></>,
+  share: <><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></>,
+  music: <><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></>,
+  shuffle: <><path d="m18 14 4 4-4 4M18 2l4 4-4 4"/><path d="M2 18h2.5a6 6 0 0 0 4.2-1.7l6.6-8.6A6 6 0 0 1 19.5 6H22M2 6h2.5a6 6 0 0 1 4.2 1.7M14 16.3a6 6 0 0 0 5.5 1.7H22"/></>,
+  repeat: <><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></>,
+  skipBack: <><path d="M19 5 8 12l11 7z" fill="currentColor"/><path d="M5 5v14"/></>,
+  skipForward: <><path d="m5 5 11 7-11 7z" fill="currentColor"/><path d="M19 5v14"/></>,
+  headphones: <><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M5 14h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3v-2a2 2 0 0 1 2-2zm14 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-2a2 2 0 0 0-2-2z"/></>,
+  cards: <><rect x="3" y="4" width="12" height="16" rx="2"/><path d="M7 8h4m-4 4h2"/><path d="M8 2h10a2 2 0 0 1 2 2v13M12 22h7a2 2 0 0 0 2-2"/></>,
+  bomb: <><circle cx="12" cy="13" r="8"/><path d="m17.5 7.5 3-3M18 3l3 3M9 11l1 1m5 4h.01"/></>,
+  trophy: <><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4"/></>,
+  sparkles: <><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zM19 14l1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1z"/></>,
+  badgeCheck: <><path d="M12 2.8 15 4l3.2-.2.9 3.1 2.3 2.2-1.3 2.9.1 3.2-3 1-1.9 2.6-3.1-.9-3.1.9-1.9-2.6-3-1 .1-3.2-1.3-2.9 2.3-2.2.9-3.1L9 4z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></>,
+  bold: <text x="7" y="19" fill="currentColor" stroke="none" fontSize="18" fontWeight="700">B</text>,
+  italic: <text x="9" y="19" fill="currentColor" stroke="none" fontSize="18" fontWeight="600" fontStyle="italic">I</text>,
+  underline: <><text x="6" y="17" fill="currentColor" stroke="none" fontSize="16" fontWeight="600">U</text><path d="M5 21h14"/></>,
+  redo: <><path d="M21 7v6h-6"/><path d="M21 13a9 9 0 1 1-2.6-6.4L21 9"/></>,
+  orderedList: <><path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 5h1v3M4 12h2l-2 2h2M4 17h2l-2 2h2"/></>,
+  upload: <><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></>,
+  flag: <><path d="M5 21V4m0 0c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></>,
+  gamepad: <><path d="M6 12h4m-2-2v4m7-1h.01M18 10h.01"/><path d="M7 7h10a4 4 0 0 1 3.9 3.1l1 4A3 3 0 0 1 19 17.7l-2.6-2.2H7.6L5 17.7a3 3 0 0 1-2.9-3.6l1-4A4 4 0 0 1 7 7z"/></>,
 };
 
 export function Icon({ name = 'file', size = 20, color = 'currentColor', strokeWidth = 1.7, className = '', style = {} }) {
@@ -79,10 +100,10 @@ export function Icon({ name = 'file', size = 20, color = 'currentColor', strokeW
 }
 
 const appColors = {
-  explorer: '#f7c948', edge: '#19b7ad', notepad: '#8ec9ff', calculator: '#6ab5ec', settings: '#a0a0a0', paint: '#e9bd3d', terminal: '#40c8a8', taskmgr: '#56b4ec', photos: '#60a4f5', calendar: '#e85757', clock: '#59a9e8', recycle: '#6bb3ff',
+  explorer: '#f7c948', edge: '#19b7ad', office: '#8b71cf', arcade: '#e48c34', media: '#24a5a5', notepad: '#8ec9ff', calculator: '#6ab5ec', settings: '#a0a0a0', devicecenter: '#4c9fe8', paint: '#e9bd3d', terminal: '#40c8a8', taskmgr: '#56b4ec', photos: '#60a4f5', calendar: '#e85757', clock: '#59a9e8', recycle: '#6bb3ff',
 };
 const appIcons = {
-  explorer: 'folder', edge: 'edge', notepad: 'file', calculator: 'calculator', settings: 'settings', paint: 'paint', terminal: 'terminal', taskmgr: 'task', photos: 'photos', calendar: 'calendar', clock: 'clock', recycle: 'recycle',
+  explorer: 'folder', edge: 'edge', office: 'file', arcade: 'gamepad', media: 'play', notepad: 'file', calculator: 'calculator', settings: 'settings', devicecenter: 'monitor', paint: 'paint', terminal: 'terminal', taskmgr: 'task', photos: 'photos', calendar: 'calendar', clock: 'clock', recycle: 'recycle',
 };
 export function AppIcon({ appId, size = 32, style = {} }) {
   const id = appIcons[appId] ? appId : 'file';

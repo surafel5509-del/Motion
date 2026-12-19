@@ -70,7 +70,7 @@ export function loadAppData() {
   } catch { return { events: {}, alarms: [], pinned: APPS_DEFAULT_PINNED }; }
 }
 
-const APPS_DEFAULT_PINNED = ['explorer', 'edge', 'notepad', 'calculator', 'settings', 'paint', 'terminal', 'taskmgr', 'photos', 'calendar', 'clock', 'recycle'];
+const APPS_DEFAULT_PINNED = ['explorer', 'edge', 'office', 'arcade', 'media', 'notepad', 'calculator', 'settings', 'devicecenter', 'paint', 'terminal', 'taskmgr', 'photos', 'calendar', 'clock', 'recycle'];
 export { APPS_DEFAULT_PINNED };
 
 export function newId(prefix = 'item') {
