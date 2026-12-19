@@ -1,7 +1,7 @@
 package com.win11emulator.app;
 
 import android.app.Activity;
-import android.app.RoleManager;
+import android.app.role.RoleManager;
 import android.app.WallpaperManager;
 import android.content.Context;
 import android.content.Intent;
